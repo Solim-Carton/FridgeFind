@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { searchByIngredients } from '../services/mealapi'
+import RecipeCard from '../components/Recipecard'
 
 export default function Results() {
   const [params] = useSearchParams()
@@ -40,11 +41,7 @@ export default function Results() {
   return (
     <ul className="list">
       {recipes.map((r) => (
-        <li key={r.id}>
-          {/*  */}
-          <Link to={`/recipes/${r.id}`}>{r.name}</Link>
-          <span className="soft">uses {r.matched}</span>
-        </li>
+        <RecipeCard key={r.id} id={r.id} name={r.name} note={`uses ${r.matched}`} />
       ))}
     </ul>
   )
