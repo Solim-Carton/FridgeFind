@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { usePantry } from '../Context/Pantrycontext'
+import RecipeCard from '../components/Recipecard'
 
 export default function Pantry() {
   // No fetch here: this data comes from Context
@@ -10,10 +11,13 @@ export default function Pantry() {
   return (
     <ul className="list">
       {favorites.map((f) => (
-        <li key={f.id}>
-          <Link to={`/recipes/${f.id}`}>{f.name}</Link>
-          <button className="txt" onClick={() => toggleFavorite(f)}>remove</button>
-        </li>
+    <RecipeCard
+      key={f.id}
+      id={f.id}
+      name={f.name}
+      actionLabel="remove"
+      onAction={() => toggleFavorite(f)}
+    />
       ))}
     </ul>
   )
