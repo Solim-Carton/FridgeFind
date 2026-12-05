@@ -54,11 +54,16 @@ export function AuthProvider({ children }) {
     return user?.role === role;
   };
 
+  const register = (username, password) => {
+    return login(username, password, 'user')
+  }
+
   // Context value that will be available to all children
   const value = {
     user,
     isAuthenticated,
     login,
+    register,
     logout,
     hasRole
   };

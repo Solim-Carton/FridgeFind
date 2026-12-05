@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext'
 
 export default function Login() {
@@ -47,6 +47,7 @@ export default function Login() {
         {error && <p className="error" role="alert">{error}</p>}
         <button className="txt" type="submit">Login</button>
       </form>
+      <p className="soft">No account yet? <Link to="/register">Create one</Link></p>
     </>
   )
 }
