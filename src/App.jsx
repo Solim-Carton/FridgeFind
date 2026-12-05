@@ -4,6 +4,7 @@ import Home from './Pages/home'
 import Results from './Pages/Results'
 import RecipeDetail from './Pages/RecipeDetail'
 import Pantry from './Pages/Pantry'
+import notfound from './Pages/notfound'
 
 
 
