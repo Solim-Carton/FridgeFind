@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { searchByIngredients } from '../services/mealapi'
 import RecipeCard from '../components/Recipecard'
 import { validateUsername, validatePassword } from '../utils/validate'
+import { cleanIngredients } from '../utils/validate'
 
 export default function Results() {
   const [params] = useSearchParams()
