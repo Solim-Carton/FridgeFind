@@ -1,9 +1,20 @@
 import { renderHook, act } from '@testing-library/react'
-import { it, expect } from 'vitest'
+import { it, expect, beforeEach } from 'vitest'
+import { AuthProvider } from '../Context/AuthContext'
 import { PantryProvider, usePantry } from '../Context/Pantrycontext'
 
-// The hook only works inside the provider, so we wrap it
-const wrapper = ({ children }) => <PantryProvider>{children}</PantryProvider>
+// The pantry now reads the logged-in user, so it must sit inside AuthProvider
+const wrapper = ({ children }) => (
+  <AuthProvider>
+    <PantryProvider>{children}</PantryProvider>
+  </AuthProvider>
+)
+
+// Start every test with empty storage
+beforeEach(() => {
+  localStorage.clear()
+})
+
 
 it('starts with no favorites', () => {
   const { result } = renderHook(() => usePantry(), { wrapper })
