@@ -19,7 +19,7 @@ export default function Login() {
 
   function handleSubmit(event) {
     event.preventDefault()
-    
+
     if (!isValidCsrf(new FormData(event.currentTarget).get('csrf'))) {
         setError('This form could not be verified. Refresh the page and try again.')
         return
@@ -36,10 +36,7 @@ export default function Login() {
     setError(passwordError)
     return
     }
-    if (password !== confirm) {
-        setError('Passwords do not match.')
-        return
-    }
+    
 
     setError('')
     login(username.trim(), password)

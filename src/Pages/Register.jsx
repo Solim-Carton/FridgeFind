@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext'
 import { validateUsername, validatePassword } from '../utils/validate'
+import { getCsrfToken, isValidCsrf } from '../utils/csrf'
 
 export default function Register() {
   const { register } = useAuth()
