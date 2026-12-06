@@ -57,7 +57,7 @@ Base URL: https://www.themealdb.com/api/json/v1/<key>/
 
 Testing
 
-npx vitest run
+npm run test
 
 Area	What is tested
 Components	RecipeCard rendering, links, and button clicks
