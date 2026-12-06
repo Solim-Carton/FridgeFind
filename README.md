@@ -33,3 +33,42 @@ Input validation, a CSRF token in the forms, and security headers
 Loading, empty, and error messages for every request
 Custom 404 page
 Responsive layout with light and dark mode
+
+
+
+
+Routes
+Path	Page	Access
+/	Home	Public
+/results?ingredients=chicken,rice	Results	Public
+/recipes/:id	Recipe detail (dynamic route)	Public
+/pantry	Saved recipes	Logged-in users only
+/login	Login	Public
+/register	Register	Public
+*	404 page	Public
+
+
+
+API Integration
+
+The app uses TheMealDB. All requests live in src/services/mealApi.js.
+
+Base URL: https://www.themealdb.com/api/json/v1/<key>/
+
+Testing
+
+npx vitest run
+
+Area	What is tested
+Components	RecipeCard rendering, links, and button clicks
+Authentication	Login, logout, register, restoring a login after refresh, ignoring expired and corrupted tokens, automatic logout on expiry
+Protected routes	Redirect when logged out, access when logged in, redirect on an expired token
+
+
+
+Future Enhancements
+
+Saved pantry ingredients and a shopping list for missing items
+Missing-ingredient counts on each result, and smarter ingredient matching
+Ingredient autocomplete
+Saved recipes synced across devices through the backend
