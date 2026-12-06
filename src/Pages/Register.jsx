@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext'
+import { validateUsername, validatePassword } from '../utils/validate'
 
 export default function Register() {
   const { register } = useAuth()
@@ -15,21 +16,19 @@ export default function Register() {
     event.preventDefault()
 
     // Validate each field and show the first problem found
-    if (username.trim().length < 3) {
-      setError('Username must be at least 3 characters.')
-      return
+    const usernameError = validateUsername(username)
+    if (usernameError) {
+        setError(usernameError)
+        return
     }
-    if (!/^[A-Za-z0-9_]+$/.test(username.trim())) {
-      setError('Username can only use letters, numbers, and underscores.')
-      return
-    }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.')
-      return
+    const passwordError = validatePassword(password)
+    if (passwordError) {
+        setError(passwordError)
+        return
     }
     if (password !== confirm) {
-      setError('Passwords do not match.')
-      return
+        setError('Passwords do not match.')
+        return
     }
 
     setError('')

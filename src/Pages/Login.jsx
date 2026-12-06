@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext'
+import { validateUsername, validatePassword } from '../utils/validate'
 
 export default function Login() {
-  const { login } = useAuth()
+  const { login, sessionExpired } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -18,13 +19,19 @@ export default function Login() {
     event.preventDefault()
 
     
-    if (username.trim().length < 3) {
-      setError('Username must be at least 3 characters.')
-      return
+    const usernameError = validateUsername(username)
+    if (usernameError) {
+        setError(usernameError)
+        return
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.')
-      return
+    const passwordError = validatePassword(password)
+    if (passwordError) {
+    setError(passwordError)
+    return
+    }
+    if (password !== confirm) {
+        setError('Passwords do not match.')
+        return
     }
 
     setError('')
@@ -44,6 +51,7 @@ export default function Login() {
           Password
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
         </label>
+        {sessionExpired && <p className="soft">Your session expired. Please log in again.</p>}
         {error && <p className="error" role="alert">{error}</p>}
         <button className="txt" type="submit">Login</button>
       </form>
