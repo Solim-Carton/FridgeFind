@@ -11,9 +11,15 @@ export default function Register() {
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState('')
+  const [csrf] = useState(getCsrfToken)
 
   function handleSubmit(event) {
     event.preventDefault()
+
+    if (!isValidCsrf(new FormData(event.currentTarget).get('csrf'))) {
+        setError('This form could not be verified. Refresh the page and try again.')
+        return
+    }
 
     // Validate each field and show the first problem found
     const usernameError = validateUsername(username)
@@ -40,6 +46,7 @@ export default function Register() {
     <>
       <h1>Create account</h1>
       <form className="form" onSubmit={handleSubmit}>
+        <input type="hidden" name="csrf" value={csrf} readOnly />
         <label>
           Username
           <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" />

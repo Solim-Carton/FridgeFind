@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { searchByIngredients } from '../services/mealapi'
 import RecipeCard from '../components/Recipecard'
+import { validateUsername, validatePassword } from '../utils/validate'
 
 export default function Results() {
   const [params] = useSearchParams()
@@ -13,7 +14,7 @@ export default function Results() {
 
   
   useEffect(() => {
-    const ingredients = query.split(',').map((s) => s.trim()).filter(Boolean)
+    const ingredients = cleanIngredients(query)
     if (ingredients.length === 0) {
       setStatus('done')
       return

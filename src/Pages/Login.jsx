@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext'
 import { validateUsername, validatePassword } from '../utils/validate'
+import { getCsrfToken, isValidCsrf } from '../utils/csrf'
 
 export default function Login() {
   const { login, sessionExpired } = useAuth()
@@ -14,9 +15,15 @@ export default function Login() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [csrf] = useState(getCsrfToken)
 
   function handleSubmit(event) {
     event.preventDefault()
+    
+    if (!isValidCsrf(new FormData(event.currentTarget).get('csrf'))) {
+        setError('This form could not be verified. Refresh the page and try again.')
+        return
+    }
 
     
     const usernameError = validateUsername(username)
@@ -43,6 +50,7 @@ export default function Login() {
     <>
       <h1>Login</h1>
       <form className="form" onSubmit={handleSubmit}>
+        <input type="hidden" name="csrf" value={csrf} readOnly />
         <label>
           Username
           <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" />
