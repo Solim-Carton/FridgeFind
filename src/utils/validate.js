@@ -1,4 +1,4 @@
-// Shared input checks. Forms and the search both use these.
+
 
 // Returns an error message, or '' when the value is fine
 export function validateUsername(username) {
